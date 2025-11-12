@@ -8,34 +8,55 @@ namespace EW_oops
 {
     internal class EmployeeWage
     {
-        private const int Wage_Per_Hour = 20;
-        private const int Full_Time = 2;
-        private const int Part_Time = 1;
+        private int Wage_Per_Hour;
+        private int maxWorkingDay;
+        private int maxWorkingHours;
+        private string CompanyName;
 
-
-        public int ComputingEmpWage()
+        public EmployeeWage(string CompanyName, int Wage_Per_Hour, int maxWorkingDay, int maxWorkingHour)
         {
+            this.CompanyName = CompanyName;
+            this.Wage_Per_Hour = Wage_Per_Hour;
+            this.maxWorkingHours = maxWorkingHour;
+            this.maxWorkingDay = maxWorkingDay;
+        }
+
+
+        public void ComputeEmpWage()
+        {
+            int totalEmpHours = 0;
+            int totalWorkingDays = 0;
             int empWage = 0;
             int empHour = 0;
-            Random random = new Random();
-
-            int empCheck = random.Next(0, 3);
-
-            switch (empCheck)
+            while (totalEmpHours <= maxWorkingHours && totalWorkingDays < maxWorkingDay)
             {
-                case Full_Time:
-                    empHour = 8;
-                    break;
-                case Part_Time:
-                    empHour = 4;
-                    break;
-                default:
-                    empHour = 0;
-                    break;
+                totalWorkingDays++;
+
+                Random random = new Random();
+
+                int empCheck = random.Next(0, 3);
+
+                switch (empCheck)
+                {
+                    case 2:
+                        empHour = 8;
+                        break;
+                    case 1:
+                        empHour = 4;
+                        break;
+                    default:
+                        empHour = 0;
+                        break;
+                }
+                totalEmpHours += empHour;
+
+                Console.WriteLine("Day:" + totalWorkingDays + " Emp Hour:" + empHour);
+
             }
-            return empWage = empHour * Wage_Per_Hour;
-            
-            
+            empWage = totalEmpHours * Wage_Per_Hour;
+            Console.WriteLine(empWage);
+
+
         }
 
 
