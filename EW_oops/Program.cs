@@ -4,18 +4,18 @@
     {
         static void Main(string[] args)
         {
-            int EMP_FULL_TIME = 1;
-            Random random = new Random();
-            int empcheck = random.Next(0, 2);
+            EmployeeWage emp1 = new EmployeeWage();
+            const int WorkingDays = 20;
 
-            if(empcheck == EMP_FULL_TIME)
+            int totalEmpWage = 0;
+            for (int days = 1; days <= WorkingDays; days++)
             {
-                Console.WriteLine("Employee is present");
+                totalEmpWage += emp1.ComputingEmpWage();
+                Console.WriteLine($"day {days} earning is {totalEmpWage}");
+
             }
-            else
-            {
-                Console.WriteLine("Employee is absent");
-            }
+
+            Console.WriteLine(totalEmpWage);
 
         }
     }
